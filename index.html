@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💛 Para Ti</title>
+
+<style>
+body {
+    margin: 0;
+    background: #fff0f5;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    width: 95%;
+    max-width: 420px;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+video {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.text {
+    margin-top: 15px;
+    font-size: 18px;
+    min-height: 70px;
+}
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#no {
+    background: #ccc;
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- VIDEO DEL MINION -->
+    <video autoplay loop muted playsinline>
+        <source src="minion.mp4" type="video/mp4">
+        Tu navegador no soporta video
+    </video>
+
+    <!-- TEXTO -->
+    <div class="text" id="text"></div>
+
+    <!-- BOTONES -->
+    <div class="buttons" id="buttons" style="display:none;">
+        <button id="yes">💖 Sí</button>
+        <button id="no">🙈 No</button>
+    </div>
+
+</div>
+
+<script>
+const message = [
+    "Hola mi amor 💛",
+    "Tengo algo muy importante que preguntarte...",
+    "Desde que llegaste a mi vida todo es mejor 🥹",
+    "¿Quieres ser mi San Valentín? 💘"
+];
+
+let index = 0;
+const textDiv = document.getElementById("text");
+const buttons = document.getElementById("buttons");
+
+function typeText() {
+    if (index < message.length) {
+        textDiv.innerHTML = message[index];
+        index++;
+        setTimeout(typeText, 1800);
+    } else {
+        buttons.style.display = "block";
+    }
+}
+typeText();
+
+document.getElementById("no").addEventListener("mouseover", () => {
+    const btn = document.getElementById("no");
+    btn.style.top = Math.random() * 60 + "px";
+    btn.style.left = Math.random() * 120 + "px";
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#ffebf0;">
+        <h1 style="color:#ff4d6d;text-align:center;">
+            💘 Sabía que dirías que sí 💘<br><br>
+            Te amo muchísimo 🥰
+        </h1>
+    </div>`;
+});
+</script>
+
+</body>
+</html>
